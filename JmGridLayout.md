@@ -64,7 +64,13 @@
 
     protected override void OnInitialized()
     {
-        _customers = CustomerService.GetCustomers().ToList();
+        _customers = new List<Customer>()
+        {
+            new Customer { Id = 1, Name = "Jim", Index = 0 },
+            new Customer { Id = 2, Name = "George", Index = 2 },
+            new Customer { Id = 3, Name = "John", Index = 5 },
+            new Customer { Id = 4, Name = "Lisa", Index = 9 },
+        };
     }
 
     private void OnItemDropped(DropEventArgs<Customer> args)
@@ -90,7 +96,14 @@
         }
 
         return true;
-    } 
+    }
+
+    public class Customer
+    {
+        public int Index { get; set; }
+        public long Id { get; set; }
+        public string Name { get; set; }
+    }
 }
 ```
 
