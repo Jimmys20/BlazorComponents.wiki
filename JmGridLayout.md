@@ -97,13 +97,13 @@
 ## CSS classes
 The component uses the following CSS classes that you can use to customize it's style:
  
-| Class         | Description   |
-| ------------- | ------------- |
-| `j-container` | This class can be used to style the grid container element. |
-| `j-dropzone`  | This class can be used to style the drop zones. |
-| `j-can-drop`  | This class is added to the drop zone when and an item is dragged on top of it and it is allowed to drop. |
-| `j-no-drop`   | This class is added to the drop zone when and an item is dragged on top of it and it is **not** allowed to drop. |
-| `j-draggable` | This class can be used to style the wrapper div element of each grid item. This wrapper is needed to make the items draggable. |
+| Class          | Description   |
+| -------------- | ------------- |
+| `j-container`  | This class can be used to style the grid container element. |
+| `j-dropzone`   | This class can be used to style the drop zones. |
+| `j-can-drop`   | This class is added to the drop zone when and an item is dragged on top of it and it is allowed to drop. |
+| `j-no-drop`    | This class is added to the drop zone when and an item is dragged on top of it and it is **not** allowed to drop. |
+| `j-draggable`  | This class can be used to style the wrapper div element of each grid item. This wrapper is needed to make the items draggable. |
 
 #### Example:
 ```
