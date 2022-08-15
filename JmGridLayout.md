@@ -1,14 +1,129 @@
 `JmGridLayout` is a blazor component for creating [CSS grid](https://www.w3schools.com/css/css_grid.asp) layouts with drag and drop support. Each grid cell is a drop zone where you can drag and drop grid items.
 
+## Properties
+
+| Property       | Type                              | Description    |
+| -------------- | --------------------------------- | -------------- |
+| `Items`        | `IEnumerable<T>`                  | Specifies the collection of items that will be displayed. |
+| `ItemDropped`  | `EventCallback<DropEventArgs<T>>` | Fires when an item is dropped inside a grid cell. |
+| `Columns`      | `RenderFragment`                  | Allows you to specify grid columns. |
+| `Rows`         | `RenderFragment`                  | Allows you to specify grid rows. |
+| `ItemTemplate` | `RenderFragment<T>`               | Specifies the template used to display the items. |
+| `IndexField`   | `Func<T, int>`                    | Specifies the property that defines the item's index. |
+| `CanDrop`      | `Func<T, int, bool>`              | Specifies if the item should be allowed to drop to the specific index. |
+| `ColumnGap`    | `string`                          | Specifies the gap between the columns. |
+| `RowGap`       | `string`                          | Specifies the gap between the rows. |
+| `Class`        | `string`                          | Specifies the classes to be applied to the grid container. |
+| `Draggable`    | `bool`                            | Specifies if the items should be draggable. When set to false, drag and drop is disabled. |
+
+#### Example:
+```
+<JmGridLayout T="Customer"
+              Items="_customers"
+              ItemDropped="OnItemDropped"
+              IndexField="@((customer) => customer.Index)"
+              CanDrop="CanDrop"
+              Class="flex-grow-1"
+              ColumnGap="0.25rem"
+              RowGap="0.25rem"
+              Draggable="true">
+
+    <Columns>
+        <JmGridLayoutColumn Width="minmax(0, 1fr)" />
+        <JmGridLayoutColumn Width="minmax(0, 1fr)" />
+        <JmGridLayoutColumn Width="minmax(0, 1fr)" />
+        <JmGridLayoutColumn Width="minmax(0, 1fr)" />
+    </Columns>
+
+    <Rows>
+        <JmGridLayoutRow Height="minmax(0, 1fr)" />
+        <JmGridLayoutRow Height="minmax(0, 1fr)" />
+        <JmGridLayoutRow Height="minmax(0, 1fr)" />
+        <JmGridLayoutRow Height="minmax(0, 1fr)" />
+    </Rows>
+
+    <ItemTemplate>
+        <div class="card" style="height: 100%;">
+            <div class="card-header bg-primary text-white">
+                @context.Index
+            </div>
+            <div class="card-body">
+                <p>@context.Name</p>
+
+                @if (context.Id == 4)
+                {
+                    <p><b>Is not allowed to drop.</b></p>
+                }
+            </div>
+        </div>
+    </ItemTemplate>
+</JmGridLayout>
+
+@code {
+    private List<Customer> _customers;
+
+    protected override void OnInitialized()
+    {
+        _customers = CustomerService.GetCustomers().ToList();
+    }
+
+    private void OnItemDropped(DropEventArgs<Customer> args)
+    {
+        var droppedCustomer = args.Item;
+        var droppedIndex = args.Index;
+
+        var existingCustomer = _customers.FirstOrDefault(c => c.Index == droppedIndex);
+
+        if (existingCustomer != null)
+        {
+            existingCustomer.Index = droppedCustomer.Index;
+        }
+
+        droppedCustomer.Index = droppedIndex;
+    }
+
+    private bool CanDrop(Customer customer, int index)
+    {
+        if (customer.Id == 4 || index % 4 == 3)
+        {
+            return false;
+        }
+
+        return true;
+    } 
+}
+```
+
 ## CSS classes
 The component uses the following CSS classes that you can use to customize it's style:
+ 
+| Class         | Description   |
+| ------------- | ------------- |
+| `j-container` | This class can be used to style the grid container element. |
+| `j-dropzone`  | This class can be used to style the drop zones. |
+| `j-can-drop`  | This class is added to the drop zone when and an item is dragged on top of it and it is allowed to drop. |
+| `j-no-drop`   | This class is added to the drop zone when and an item is dragged on top of it and it is **not** allowed to drop. |
+| `j-draggable` | This class can be used to style the wrapper div element of each grid item. This wrapper is needed to make the items draggable. |
 
-`j-container` can be used to style the grid container element.
+#### Example:
+```
+.j-dropzone {
+    border: 1px dashed var(--bs-secondary);
+    border-radius: 0.2rem;
+}
 
-`j-dropzone` can be used to style the drop zones.
+.j-draggable {
+    height: 100%;
+}
 
-`j-can-drop` is added to the drop zone when and an item is dragged on top of it and it is allowed to drop.
+.j-can-drop {
+    border: 2px dashed var(--bs-success);
+    border-radius: 0.2rem;
+}
 
-`j-no-drop` is added to the drop zone when and an item is dragged on top of it and it is **not** allowed to drop.
-
-`j-draggable` can be used to style the wrapper div element of each grid item. This wrapper is needed to make the items draggable.
+.j-no-drop {
+    border: 2px dashed var(--bs-danger);
+    border-radius: 0.2rem;
+    background-color: rgba(var(--bs-danger-rgb), .25);
+}
+```
