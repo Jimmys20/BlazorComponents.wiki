@@ -15,6 +15,7 @@
 | `RowGap`       | `string`                          | Specifies the gap between the rows. |
 | `Class`        | `string`                          | Specifies the classes to be applied to the grid container. |
 | `Draggable`    | `bool`                            | Specifies if the items should be draggable. When set to false, drag and drop is disabled. |
+| `Handle`       | `string`                          | Specify a css selector for a handle element if you don't want to allow drag action on the entire element. |
 
 #### Example:
 ```
@@ -26,7 +27,8 @@
               Class="flex-grow-1"
               ColumnGap="0.25rem"
               RowGap="0.25rem"
-              Draggable="true">
+              Draggable="true"
+              Handle=".card-header">
 
     <Columns>
         <JmGridLayoutColumn Width="minmax(0, 1fr)" />
