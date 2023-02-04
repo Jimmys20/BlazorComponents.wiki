@@ -1,4 +1,4 @@
-`JmGridLayout` is a blazor component for creating [CSS grid](https://www.w3schools.com/css/css_grid.asp) layouts with drag and drop support. Each grid cell is a drop zone where you can drag and drop grid items.
+`JmGridLayout` is a blazor component for creating [CSS grid](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout) layouts with drag and drop support. Each grid cell is a drop zone where you can drag and drop grid items.
 
 ## Properties
 
