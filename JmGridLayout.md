@@ -114,29 +114,29 @@ The component uses the following CSS classes that you can use to customize it's 
  
 | Class          | Description   |
 | -------------- | ------------- |
-| `j-container`  | This class can be used to style the grid container element. |
-| `j-dropzone`   | This class can be used to style the drop zones. |
-| `j-can-drop`   | This class is added to the drop zone when and an item is dragged on top of it and it is allowed to drop. |
-| `j-no-drop`    | This class is added to the drop zone when and an item is dragged on top of it and it is **not** allowed to drop. |
-| `j-draggable`  | This class can be used to style the wrapper div element of each grid item. This wrapper is needed to make the items draggable. |
+| `jm-container`  | This class can be used to style the grid container element. |
+| `jm-dropzone`   | This class can be used to style the drop zones. |
+| `jm-can-drop`   | This class is added to the drop zone when and an item is dragged on top of it and it is allowed to drop. |
+| `jm-no-drop`    | This class is added to the drop zone when and an item is dragged on top of it and it is **not** allowed to drop. |
+| `jm-draggable`  | This class can be used to style the wrapper div element of each grid item. This wrapper is needed to make the items draggable. |
 
 #### Example:
 ```
-.j-dropzone {
+.jm-dropzone {
     border: 1px dashed var(--bs-secondary);
     border-radius: 0.2rem;
 }
 
-.j-draggable {
+.jm-draggable {
     height: 100%;
 }
 
-.j-can-drop {
+.jm-can-drop {
     border: 2px dashed var(--bs-success);
     border-radius: 0.2rem;
 }
 
-.j-no-drop {
+.jm-no-drop {
     border: 2px dashed var(--bs-danger);
     border-radius: 0.2rem;
     background-color: rgba(var(--bs-danger-rgb), .25);
