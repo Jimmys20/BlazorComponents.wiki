@@ -2,20 +2,21 @@
 
 ## Properties
 
-| Property       | Type                              | Description    |
-| -------------- | --------------------------------- | -------------- |
-| `Items`        | `IEnumerable<T>`                  | Specifies the collection of items that will be displayed. |
-| `ItemDropped`  | `EventCallback<DropEventArgs<T>>` | Fires when an item is dropped inside a grid cell. |
-| `Columns`      | `RenderFragment`                  | Allows you to specify grid columns. |
-| `Rows`         | `RenderFragment`                  | Allows you to specify grid rows. |
-| `ItemTemplate` | `RenderFragment<T>`               | Specifies the template used to display the items. |
-| `IndexField`   | `Func<T, int>`                    | Specifies the property that defines the item's index. |
-| `CanDrop`      | `Func<T, int, bool>`              | Specifies if the item should be allowed to drop to the specific index. |
-| `ColumnGap`    | `string`                          | Specifies the gap between the columns. |
-| `RowGap`       | `string`                          | Specifies the gap between the rows. |
-| `Class`        | `string`                          | Specifies the classes to be applied to the grid container. |
-| `Draggable`    | `bool`                            | Specifies if the items should be draggable. When set to false, drag and drop is disabled. |
-| `Handle`       | `string`                          | Specify a css selector for a handle element if you don't want to allow drag action on the entire element. |
+| Property        | Type                              | Description    |
+| --------------- | --------------------------------- | -------------- |
+| `Items`         | `IEnumerable<T>`                  | Specifies the collection of items that will be displayed. |
+| `ItemDropped`   | `EventCallback<DropEventArgs<T>>` | Fires when an item is dropped inside a grid cell. |
+| `Columns`       | `RenderFragment`                  | Allows you to specify grid columns. |
+| `Rows`          | `RenderFragment`                  | Allows you to specify grid rows. |
+| `ItemTemplate`  | `RenderFragment<T>`               | Specifies the template used to display the items. |
+| `IndexField`    | `Func<T, int>`                    | Specifies the property that defines the item's index. |
+| `CanDrop`       | `Func<T, int, bool>`              | Specifies if the item should be allowed to drop to the specific index. |
+| `ColumnGap`     | `string`                          | Specifies the gap between the columns. |
+| `RowGap`        | `string`                          | Specifies the gap between the rows. |
+| `Class`         | `string`                          | Specifies the classes to be applied to the grid container. |
+| `Draggable`     | `bool`                            | Specifies if the items should be draggable. When set to false, drag and drop is disabled. |
+| `Handle`        | `string`                          | Specify a css selector for a handle element if you don't want to allow drag action on the entire element. |
+| `EmptyTemplate` | `RenderFragment`                  | Specifies the template to be displayed in empty cells. |
 
 #### Example:
 ```
